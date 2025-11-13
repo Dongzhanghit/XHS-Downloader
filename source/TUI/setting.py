@@ -48,6 +48,8 @@ class Setting(Screen):
             Input(str(self.data["chunk"]), placeholder="1048576", type="integer", id="chunk", ),
             Label(self.message("请求数据失败时，重试的最大次数"), classes="params", ),
             Input(str(self.data["max_retry"]), placeholder="5", type="integer", id="max_retry", ),
+            Label(self.message("每个下载链接之间的等待时间，单位：秒"), classes="params", ),
+            Input(str(self.data["download_sleep"]), placeholder="0", type="integer", id="download_sleep", ),
             Container(
                 Label("", classes="params", ),
                 Label("", classes="params", ),
@@ -94,6 +96,7 @@ class Setting(Screen):
             "timeout": int(self.query_one("#timeout").value),
             "chunk": int(self.query_one("#chunk").value),
             "max_retry": int(self.query_one("#max_retry").value),
+            "download_sleep": int(self.query_one("#download_sleep").value),
             "record_data": self.query_one("#record_data").value,
             "image_format": self.query_one("#image_format").value,
             "folder_mode": self.query_one("#folder_mode").value,

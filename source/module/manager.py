@@ -28,6 +28,7 @@ class Manager:
             proxy: str,
             timeout: int,
             retry: int,
+            download_sleep: int,
             record_data: bool,
             image_format: str,
             folder_mode: bool,
@@ -42,6 +43,7 @@ class Manager:
         self.headers = self.blank_headers | {"Cookie": cookie}
         self.retry = retry
         self.chunk = chunk
+        self.download_sleep = download_sleep
         self.record_data = record_data
         self.image_format = self.__check_image_format(image_format)
         self.folder_mode = folder_mode

@@ -163,6 +163,9 @@ msgstr "When downloading a file, the size of the data block obtained from the se
 msgid "请求数据失败时，重试的最大次数"
 msgstr "The maximum number of retries when data request fails"
 
+msgid "每个下载链接之间的等待时间，单位：秒"
+msgstr "Sleep time between each download link, in seconds"
+
 msgid "是否记录作品数据至文件"
 msgstr "Record works data to file"
 

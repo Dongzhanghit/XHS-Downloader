@@ -1,4 +1,5 @@
 from asyncio import gather
+from asyncio import sleep
 from pathlib import Path
 
 from aiohttp import ClientError
@@ -28,6 +29,7 @@ class Download:
         self.chunk = manager.chunk
         self.session = manager.download_session
         self.retry = manager.retry
+        self.download_sleep = manager.download_sleep
         self.message = manager.message
         self.folder_mode = manager.folder_mode
         self.video_format = "mp4"
@@ -43,18 +45,17 @@ class Download:
                     urls, index, path, name, log)
             case _:
                 raise ValueError
-        tasks = [
-            self.__download(
-                url,
-                path,
-                name,
-                format_,
-                log,
-                bar) for url,
-            name,
-            format_ in tasks]
-        result = await gather(*tasks)
-        return path, result
+
+        # Sequential download with sleep between downloads
+        result = []
+        for i, (url, name, format_) in enumerate(tasks):
+            download_result = await self.__download(url, path, name, format_, log, bar)
+            result.append(download_result)
+            # Add sleep between downloads (except after the last one)
+            if self.download_sleep > 0 and i < len(tasks) - 1:
+                await sleep(self.download_sleep)
+
+        return path, tuple(result)
 
     def __generate_path(self, name: str):
         path = self.manager.archive(self.folder, name, self.folder_mode)

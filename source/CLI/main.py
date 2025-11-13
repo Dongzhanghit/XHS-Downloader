@@ -128,6 +128,7 @@ class CLI:
             ("--timeout", "-t", "int", _("请求数据超时限制，单位：秒")),
             ("--chunk", "-c", "int", _("下载文件时，每次从服务器获取的数据块大小，单位：字节")),
             ("--max_retry", "-mr", "int", _("请求数据失败时，重试的最大次数")),
+            ("--download_sleep", "-ds", "int", _("每个下载链接之间的等待时间，单位：秒")),
             ("--record_data", "-rd", "bool", _("是否记录作品数据至文件")),
             ("--image_format", "-if", "choice", _("图文作品文件下载格式，支持：PNG、WEBP")),
             ("--folder_mode", "-fm", "bool", _("是否将每个作品的文件储存至单独的文件夹")),
@@ -167,6 +168,7 @@ class CLI:
 @option("--timeout", "-t", type=int, )
 @option("--chunk", "-c", type=int, )
 @option("--max_retry", "-mr", type=int, )
+@option("--download_sleep", "-ds", type=int, )
 @option("--record_data", "-rd", type=bool, )
 @option("--image_format", "-if", type=Choice(["png", "PNG", "webp", "WEBP"]), )
 @option("--folder_mode", "-fm", type=bool, )

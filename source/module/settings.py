@@ -16,6 +16,7 @@ class Settings:
         "timeout": 10,
         "chunk": 1024 * 1024,
         "max_retry": 5,
+        "download_sleep": 0,
         "record_data": False,
         "image_format": "PNG",
         "image_download": True,
